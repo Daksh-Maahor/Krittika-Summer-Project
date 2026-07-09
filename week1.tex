@@ -1,0 +1,282 @@
+\documentclass[12pt,a4paper]{report}
+
+% -------------------------------------------------
+% Packages
+% -------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{empheq}
+\usepackage{physics}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{romannum}
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\usetikzlibrary{patterns}
+\usetikzlibrary{decorations.pathmorphing}
+
+\pgfplotsset{compat=1.18}
+
+% -------------------------------------------------
+% Custom Commands
+% -------------------------------------------------
+\renewcommand{\chaptername}{Module}
+
+\newcommand{\vecspace}[1]{\mathbb{#1}}
+\newcommand{\rom}[1]{\Romannum{#1}}
+\newcommand{\der}[2]{\frac{d#1}{d#2}}
+\newcommand{\parder}[2]{\frac{\partial#1}{\partial#2}}
+\newcommand{\nder}[3]{\frac{d^#3#1}{d#2^#3}}
+\newcommand{\nparder}[3]{\frac{\partial^#1#2}{\partial#3^#1}}
+\newcommand{\lagrangian}{\mathcal{L}}
+\newcommand{\hamiltonian}{\mathcal{H}}
+\newcommand{\eulerlagrange}[1]{\der{}{t}\left( \parder{\lagrangian}{\dot{#1}} \right) = \parder{\lagrangian}{#1}}
+\newtheorem{example}{Example}[section]
+\newtheorem*{solution}{Sol}
+
+% -------------------------------------------------
+% Header & Footer
+% -------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Krittika Summer Project}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}} 
+
+\hypersetup{pdfborder=0 0 0}
+
+\setlength{\headheight}{15pt}
+
+% -------------------------------------------------
+% Spacing
+% -------------------------------------------------
+\onehalfspacing
+
+% -------------------------------------------------
+% Title Information
+% -------------------------------------------------
+\title{Krittika Summer Project}
+
+\author{Daksh Maahor}
+
+\date{\today}
+
+% -------------------------------------------------
+% Document
+% -------------------------------------------------
+\begin{document}
+
+% -------------------------------------------------
+% Cover Page
+% -------------------------------------------------
+\begin{titlepage}
+\centering
+
+\vspace*{2cm}
+
+{\Large Krittika Summer Project 2026\\[0.2cm]
+MID-TERM REPORT}
+
+\vspace{1.5cm}
+\rule{0.8\textwidth}{0.5pt}
+
+\vspace{1cm}
+
+{\Huge\bfseries Folding the Cosmos} \\
+{Exploring Curved Spacetime Through the 3+1 Formalism and Computational Simulations}
+
+\vspace{0.5cm}
+
+\rule{0.8\textwidth}{0.5pt}
+
+\vfill
+
+{\Large
+\textbf{Daksh Maahor}\\
+25B0974\\
+Computer Science and Engineering\\
+1st Year (2026)\\
+Mentor: Rishi Laishram\\
+Indian Institute of Technology Bombay\\
+}
+
+\vfill
+
+\end{titlepage}
+
+% -------------------------------------------------
+% Table of Contents
+% -------------------------------------------------
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+% -------------------------------------------------
+% Chapter 1
+% -------------------------------------------------
+\chapter{1D Euler Equations and Hydrodynamics}
+
+\section{Derivation of the 1D Euler Equations}
+
+When a physicist wants to simulate the collision of two neutron stars, or the 
+explosion of a dying star, they are fundamentally tracking the same thing: how 
+a fluid evolves over time. The equations that govern this evolution are called 
+the 1D Euler equations. They express nothing more than three conservation laws: 
+mass cannot be created or destroyed, momentum obeys the second law of Newton, 
+and energy is conserved. Written in one spatial dimension, they form a 
+hyperbolic system of PDEs.
+
+The three Euler Equations in one spatial dimension are given as:
+\begin{empheq}[box=\fbox]{gather*}
+    \parder{\rho}{t} + \parder{(\rho u)}{x} = 0 \\
+    \parder{(\rho u)}{t} + \parder{(\rho u^2 + P)}{x} = 0 \\
+    \parder{E}{t} + \parder{((E+P)u)}{x} = 0
+\end{empheq}
+
+To derive the above three equations, we make the following assumptions:
+\begin{itemize}
+    \item The fluid flows in one dimension (x-direction) only.
+    \item The fluid is non-viscous and compressible.
+    \item No external body forces are applied
+    \item No heat is added or removed.
+\end{itemize}
+
+Defining the symbols, let
+\begin{itemize}
+    \item $\rho(x, t)$ denote the density of the fluid.
+    \item $u(x, t)$ denote the velocity of the fluid.
+    \item $P(x, t)$ denote the pressure exerted by the fluid.
+    \item $E(x, t)$ denote the total energy density of the fluid.
+\end{itemize}
+
+Consider an interval in the spatial dimension $x \in [a, b] = I$. The total mass contained in $I$ is given as
+\begin{equation*}
+    M(t) = \int_a^b \rho(x, t) dx
+\end{equation*}
+Since there are no sources and sinks,
+\begin{equation*}
+    \der{M}{t} = \text{mass flux through } a - \text{mass flux through } b
+\end{equation*}
+\begin{equation*}
+    \der{M}{t} = (\rho u) (a) - (\rho u) (b)
+\end{equation*}
+as the mass flux is given by $\rho u$. Using the fundamental theorem of calculus,
+\begin{equation*}
+    \int_a^b \parder{(\rho u)}{x} dx = (\rho u) (b) - (\rho u) (a)
+\end{equation*}
+Combining the above three equations, we get
+\begin{equation*}
+    \der{}{t} \int_a^b \rho(x, t) dx = -\int_a^b \parder{(\rho u)}{x} dx
+\end{equation*}
+Since the interval is independent of time, the LHS can be rewritten as
+\begin{equation*}
+    \der{}{t} \int_a^b \rho(x, t) dx = \int_a^b \parder{\rho}{t} dx
+\end{equation*}
+Thus, we get
+\begin{equation*}
+    \int_a^b \parder{\rho}{t} dx = -\int_a^b \parder{(\rho u)}{x} dx
+\end{equation*}
+\begin{equation*}
+    \int_a^b \left(\parder{\rho}{t} + \parder{(\rho u)}{x}\right) dx = 0
+\end{equation*}
+and since this holds for any interval, we must have
+\begin{equation*}
+    \boxed{\parder{\rho}{t} + \parder{(\rho u)}{x} = 0}
+\end{equation*}
+This is the first equation.
+\newpage
+
+The momentum density is given by $m = \rho u$. Thus, the total momentum inside
+the interval $I$ is,
+\begin{equation*}
+    \Pi(t) = \int_a^b \rho u dx
+\end{equation*}
+Now, each unit mass carries a momentum of $u$. Since mass crosses at a rate $\rho u$,
+the momentum flux is given by $(\rho u)u = \rho u^2$.
+
+The pressure acts normally on the boundaries. On the left face it is $+P(a, t)$ and on
+the right face it is $-P(b, t)$. Thus,
+\begin{equation*}
+    F = P(a) - P(b)
+\end{equation*}
+Using the fundamental theorem of calculus,
+\begin{equation*}
+    P(a) - P(b) = -\int_a^b \parder{P}{x} dx
+\end{equation*}
+Now, Newton's second law of motion gives
+\begin{equation*}
+    \der{}{t} \int_a^b \rho u dx = -\rho {u^2} \Bigg|_a^b + P(a) - P(b)
+\end{equation*}
+\begin{equation*}
+    \der{}{t} \int_a^b \rho u dx = -\int_a^b \parder{}{x}(\rho u^2) dx - \int_a^b \parder{P}{x} dx
+\end{equation*}
+\begin{equation*}
+    \int_a^b \parder{}{t}(\rho u) dx = -\int_a^b \parder{}{x}(\rho u^2) dx - \int_a^b \parder{P}{x} dx
+\end{equation*}
+\begin{equation*}
+    \int_a^b \left( \parder{}{t}(\rho u) + \parder{}{x}(\rho u^2) + \parder{P}{x} \right) dx = 0
+\end{equation*}
+and since this holds for any interval,
+\begin{equation*}
+    \boxed{\parder{(\rho u)}{t} + \parder{(\rho u^2 + P)}{x} = 0}
+\end{equation*}
+This is the second equation.
+
+The total energy density, denoted as $E$ is
+\begin{equation*}
+    E = \rho e + \frac{1}{2} \rho u^2
+\end{equation*}
+where the former term denotes the internal energy, and the latter term denotes the kinetic energy.
+The total energy contained in the interval $I$ is
+\begin{equation*}
+    \mathcal{E}(t) = \int_a^b E dx
+\end{equation*}
+Per volume energy density is $E$, and fluid moves with velocity $u$. Thus the energy flux is given as $Eu$.
+The pressure does work at the boundaries of the interval. At the left boundary the power supplied is $P(a)u(a)$, 
+and at the right boundary the power removed is $P(b)u(b)$. Hence the net pressure work is
+\begin{equation*}
+    P(a)u(a) - P(b)u(b) = \int_a^b \parder{(Pu)}{x} dx
+\end{equation*}
+The conservation of energy gives
+\begin{equation*}
+    \der{}{t}\int_a^b E dx = -Eu\bigg|_a^b + P(a)u(a) - P(b)u(b)
+\end{equation*}
+\begin{equation*}
+    \int_a^b \parder{E}{t} dx = -\int_a^b \parder{(Eu)}{x} dx - \int_a^b \parder{(Pu)}{x} dx
+\end{equation*}
+\begin{equation*}
+    \int_a^b \left( \parder{E}{t} + \parder{((E+P)u)}{x} \right) dx = 0
+\end{equation*}
+and since this holds for any interval
+\begin{equation*}
+    \boxed{ \parder{E}{t} + \parder{((E+P)u)}{x} = 0}
+\end{equation*}
+This is the third equation.
+
+In vector form all above equations can be compactly written as
+\begin{equation*}
+    \parder{U}{t} + \parder{F(U)}{t} = 0
+\end{equation*}
+where
+\begin{equation*}
+    U = \begin{pmatrix}
+        \rho \\ \rho u \\ E
+    \end{pmatrix}
+\end{equation*}
+\begin{equation*}
+    F(U) = \begin{pmatrix}
+        \rho u \\ \rho u^2 + P \\ (E+P)u
+    \end{pmatrix}
+\end{equation*}
+
+\end{document}
